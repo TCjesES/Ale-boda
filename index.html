@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Boda Pamela & José</title>
+    
+    <!-- Meta Tags para Redes Sociales (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Boda de Pamela & José">
+    <meta property="og:description" content="¡Nos casamos y queremos que nos acompañes en este día tan especial! Abre nuestra invitación aquí.">
+    <!-- Esta es la imagen que saldrá en la vista previa del link -->
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop">
+    
+    <!-- Meta Tags para Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Boda de Pamela & José">
+    <meta name="twitter:description" content="¡Nos casamos y queremos que nos acompañes en este día tan especial! Abre nuestra invitación aquí.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-gold': '#C8B296',
+                        'brand-gold-dark': '#B59F84',
+                        'brand-beige': '#D8CAB8',
+                        'brand-beige-light': '#EFECE7',
+                        'brand-dark': '#333333',
+                        'brand-gray': '#8A8A8A'
+                    },
+                    fontFamily: {
+                        'serif': ['"Cormorant Garamond"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'marble': "url('https://images.unsplash.com/photo-1599723238910-cba1136b6d85?q=80&w=1000&auto=format&fit=crop')",
+                        'floral': "url('https://images.unsplash.com/photo-1508611591147-3e3cfaaa1e8f?q=80&w=800&auto=format&fit=crop')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ocultar barra de desplazamiento para carruseles en móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animación para ocultar portada */
+        .slide-up-fade {
+            animation: slideUpFade 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+        }
+
+        /* Efecto Bokeh / Luces Elegantes 100% CSS (Anti-fallos) */
+        .bg-wedding-css {
+            background: linear-gradient(135deg, #eaddcf 0%, #b8a38d 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .light-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%);
+            animation: floatOrb infinite alternate ease-in-out;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -30px) scale(1.2); }
+        }
+
+        /* EFECTO DE PARTÍCULAS / LUCES (Sustituto de video) */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: floatUp infinite linear;
+            bottom: -10%;
+        }
+
+        /* Input range personalizado para audio */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            margin-top: -5px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #C8B296;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-dark antialiased bg-gray-100 selection:bg-brand-gold selection:text-white">
+
+    <!-- Wrapper principal para centrar en desktop y adaptar 100% en móvil -->
+    <div class="w-full max-w-[480px] mx-auto bg-white min-h-screen relative shadow-2xl overflow-x-hidden" id="main-container">
+
+        <!-- Botón Menú Flotante -->
+        <div class="fixed top-4 w-full max-w-[480px] z-50 flex justify-end px-4 pointer-events-none">
+            <button class="bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-md w-10 h-10 flex items-center justify-center pointer-events-auto hover:bg-white transition">
+                <i class="ph ph-list text-2xl text-brand-dark"></i>
+            </button>
+        </div>
+        
+        <!-- Botón WhatsApp Flotante -->
+        <div class="fixed bottom-6 w-full max-w-[480px] z-50 flex justify-end px-6 pointer-events-none">
+            <a href="#" class="bg-green-500 text-white rounded-full p-3 shadow-lg hover:bg-green-600 transition transform hover:scale-105 pointer-events-auto">
+                <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+            </a>
+        </div>
+
+        <!-- PANTALLA DE INICIO (EFECTO CINE EN LUGAR DE VIDEO MP4) -->
+        <div id="cover-screen" class="absolute inset-0 z-40 bg-wedding-css flex flex-col items-center justify-center transition-all duration-1000 min-h-screen overflow-hidden">
+            
+            <!-- Orbes de luz flotantes CSS puro (cero links, 100% a prueba de fallos) -->
+            <div class="light-orb w-[300px] h-[300px] top-[-10%] left-[-10%]" style="animation-duration: 8s;"></div>
+            <div class="light-orb w-[400px] h-[400px] bottom-[-20%] right-[-10%]" style="animation-duration: 12s;"></div>
+            <div class="light-orb w-[200px] h-[200px] top-[40%] left-[60%]" style="animation-duration: 10s;"></div>
+
+            <!-- Efecto de Partículas/Luces Flotantes (Esto simula un video perfectamente) -->
+            <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                <div class="particle w-16 h-16 left-[10%]" style="animation-duration: 12s; animation-delay: 0s;"></div>
+                <div class="particle w-24 h-24 left-[35%]" style="animation-duration: 15s; animation-delay: 2s;"></div>
+                <div class="particle w-12 h-12 left-[60%]" style="animation-duration: 10s; animation-delay: 5s;"></div>
+                <div class="particle w-32 h-32 left-[80%]" style="animation-duration: 18s; animation-delay: 1s;"></div>
+                <div class="particle w-8 h-8 left-[45%]" style="animation-duration: 8s; animation-delay: 3s;"></div>
+                <div class="particle w-20 h-20 left-[20%]" style="animation-duration: 14s; animation-delay: 7s;"></div>
+            </div>
+
+            <!-- Filtro blanco elegante para que las letras resalten -->
+            <div class="absolute inset-0 bg-white/20 backdrop-blur-[1px] z-0"></div> 
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <!-- Logo Monograma -->
+                <div class="font-serif text-6xl text-brand-gold-dark mb-8 tracking-widest flex items-center drop-shadow-sm">
+                    <span>J</span>
+                    <span class="text-7xl -ml-2 -mr-2 opacity-80">P</span>
+                </div>
+                
+                <button id="btn-open" class="bg-brand-gold text-white font-sans text-xs tracking-[0.2em] py-3 px-8 rounded-full shadow-lg hover:bg-brand-gold-dark transition transform hover:scale-105 active:scale-95">
+                    ABRIR INVITACIÓN
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL (Oculto inicialmente por la portada) -->
+        <div id="invitation-content" class="hidden opacity-0 transition-opacity duration-1000">
+            
+            <!-- SECCIÓN 1: Hero Video / Imagen Principal -->
+            <section class="relative min-h-screen w-full flex flex-col items-center justify-between pb-12 pt-24 bg-gray-900 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop" alt="Pareja" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80"></div>
+                
+                <div class="relative z-10 text-center w-full mt-10 px-4">
+                    <h1 class="font-serif text-white text-5xl md:text-6xl leading-tight drop-shadow-lg">
+                        Pamela <br>
+                        <span class="text-3xl md:text-4xl italic font-light">&</span> José
+                    </h1>
+                </div>
+
+                <div class="relative z-10 w-full px-6 flex flex-col items-center mb-6">
+                    <p class="text-white text-[10px] md:text-xs tracking-[0.3em] uppercase mb-4 font-light text-center">27 de Abril del 2026</p>
+                    <div class="w-full max-w-[280px] h-[1px] bg-white/30 mb-6"></div>
+                    
+                    <!-- Contador -->
+                    <div class="flex justify-center gap-4 md:gap-6 text-white w-full max-w-sm mb-8">
+                        <div class="flex flex-col items-center w-16">
+                            <span id="days" class="font-serif text-4xl">00</span>
+                            <span class="text-[9px] md:text-[10px] tracking-widest mt-1 font-light">DÍA</span>
+                        </div>
+                        <div class="flex flex-col items-center w-16">
+                            <span id="hours" class="font-serif text-4xl">00</span>
+                            <span class="text-[9px] md:text-[10px] tracking-widest mt-1 font-light">HRS</span>
+                        </div>
+                        <div class="flex flex-col items-center w-16">
+                            <span id="mins" class="font-serif text-4xl">00</span>
+                            <span class="text-[9px] md:text-[10px] tracking-widest mt-1 font-light">MIN</span>
+                        </div>
+                        <div class="flex flex-col items-center w-16">
+                            <span id="secs" class="font-serif text-4xl">00</span>
+                            <span class="text-[9px] md:text-[10px] tracking-widest mt-1 font-light">SEG</span>
+                        </div>
+                    </div>
+
+                    <!-- Reproductor de Audio -->
+                    <div class="w-full max-w-[280px] flex items-center gap-3 text-white bg-black/20 p-2 rounded-full backdrop-blur-sm">
+                        <button id="play-pause-btn" class="focus:outline-none flex-shrink-0 ml-2">
+                            <i id="play-icon" class="ph-fill ph-pause text-xl"></i>
+                        </button>
+                        <input type="range" id="audio-progress" value="0" max="100" class="flex-grow">
+                        <span id="audio-time" class="text-[10px] md:text-xs font-light w-10 text-right pr-2">00:00</span>
+                    </div>
+                    <!-- Audio Tag Oculto -->
+                    <audio id="bg-audio" loop>
+                        <source src="https://assets.mixkit.co/music/preview/mixkit-wedding-march-1071.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: Mensaje de Invitación -->
+            <section class="py-20 px-6 md:px-8 text-center bg-white bg-marble bg-cover bg-center relative">
+                <div class="absolute inset-0 bg-white/80"></div>
+                <div class="relative z-10 flex flex-col items-center">
+                    <h2 class="font-serif text-2xl md:text-3xl italic text-brand-dark mb-10 leading-relaxed">
+                        Nos complace invitarte<br>a nuestra boda
+                    </h2>
+                    <a href="#asistencia" class="bg-brand-gold text-white font-sans text-[10px] md:text-[11px] tracking-[0.2em] py-4 px-6 md:px-8 rounded border border-brand-gold hover:bg-transparent hover:text-brand-gold transition duration-300">
+                        CONFIRMA TU ASISTENCIA
+                    </a>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: Padres -->
+            <section class="py-16 px-4 md:px-6 bg-brand-gold text-white text-center">
+                <h3 class="font-sans text-xs md:text-sm tracking-[0.3em] mb-4">NUESTROS PADRES</h3>
+                <div class="w-10 h-[1px] bg-white mx-auto mb-10"></div>
+                
+                <div class="space-y-8 font-serif text-lg md:text-xl px-2">
+                    <div>
+                        <p>Jesus Gutiérrez Arzate</p>
+                        <p>Teresa de Jesús Pecina Macías</p>
+                    </div>
+                    <div class="text-xl md:text-2xl font-light italic">&</div>
+                    <div>
+                        <p>José Manuel Cajigal Carrillo</p>
+                        <p>María Griselda Guerra Hernández</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: Foto y Cita -->
+            <section class="relative h-80 md:h-96 w-full">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1000&auto=format&fit=crop" alt="Pareja abrazo" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute inset-0 flex items-center justify-center p-6 md:p-8 text-center">
+                    <p class="font-serif text-white text-xl md:text-2xl italic leading-relaxed drop-shadow-md">
+                        "Gracias por aparecer un día cualquiera y cambiar mi mundo para siempre"
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5: Itinerario -->
+            <section class="py-20 px-4 md:px-6 bg-white bg-marble bg-cover bg-center relative">
+                <div class="absolute inset-0 bg-white/90"></div>
+                <div class="relative z-10">
+                    <h2 class="text-center font-serif text-3xl md:text-4xl tracking-widest text-brand-dark mb-16">ITINERARIO</h2>
+                    
+                    <div class="relative timeline-line py-4">
+                        
+                        <!-- Item Ceremonia -->
+                        <div class="relative flex justify-between items-center mb-16">
+                            <div class="w-1/2 text-right pr-5 md:pr-6 font-sans text-xs md:text-sm text-brand-gray">4:00 PM</div>
+                            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-beige-light flex items-center justify-center border border-brand-gold z-10 shadow-sm">
+                                <i class="ph ph-church text-xl md:text-2xl text-brand-gold-dark"></i>
+                            </div>
+                            <div class="w-1/2 pl-5 md:pl-6 text-left">
+                                <h4 class="font-serif text-lg md:text-xl tracking-wide mb-1">CEREMONIA</h4>
+                                <p class="font-serif italic text-xs md:text-sm text-brand-gray mb-3">Templo de San<br>Francisco de Asís</p>
+                                <a href="#" class="inline-block border border-brand-gold text-brand-gold text-[9px] md:text-[10px] tracking-widest py-1 px-3 md:px-4 rounded hover:bg-brand-gold hover:text-white transition">VER MAPA</a>
+                            </div>
+                        </div>
+
+                        <!-- Item Cóctel -->
+                        <div class="relative flex justify-between items-center mb-16">
+                            <div class="w-1/2 text-right pr-5 md:pr-6 font-sans text-xs md:text-sm text-brand-gray">5:30 PM</div>
+                            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-beige-light flex items-center justify-center border border-brand-gold z-10 shadow-sm">
+                                <i class="ph ph-martini text-xl md:text-2xl text-brand-gold-dark"></i>
+                            </div>
+                            <div class="w-1/2 pl-5 md:pl-6 text-left">
+                                <h4 class="font-serif text-lg md:text-xl tracking-wide mb-1">CÓCTEL</h4>
+                                <p class="font-serif italic text-xs md:text-sm text-brand-gray mb-3">Rancho Las Puertas San<br>Miguel de Allende</p>
+                                <a href="#" class="inline-block border border-brand-gold text-brand-gold text-[9px] md:text-[10px] tracking-widest py-1 px-3 md:px-4 rounded hover:bg-brand-gold hover:text-white transition">VER MAPA</a>
+                            </div>
+                        </div>
+
+                        <!-- Item Cena -->
+                        <div class="relative flex justify-between items-center mb-16">
+                            <div class="w-1/2 text-right pr-5 md:pr-6 font-sans text-xs md:text-sm text-brand-gray">7:00 PM</div>
+                            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-beige-light flex items-center justify-center border border-brand-gold z-10 shadow-sm">
+                                <i class="ph ph-fork-knife text-xl md:text-2xl text-brand-gold-dark"></i>
+                            </div>
+                            <div class="w-1/2 pl-5 md:pl-6 text-left">
+                                <h4 class="font-serif text-lg md:text-xl tracking-wide mb-1">CENA</h4>
+                                <p class="font-serif italic text-xs md:text-sm text-brand-gray">Cenar juntos hará de<br>esta noche aún más especial.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item Fin -->
+                        <div class="relative flex justify-between items-center">
+                            <div class="w-1/2 text-right pr-5 md:pr-6 font-sans text-xs md:text-sm text-brand-gray">2:00 AM</div>
+                            <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-beige-light flex items-center justify-center border border-brand-gold z-10 shadow-sm">
+                                <i class="ph ph-paper-plane-tilt text-xl md:text-2xl text-brand-gold-dark"></i>
+                            </div>
+                            <div class="w-1/2 pl-5 md:pl-6 text-left">
+                                <h4 class="font-serif text-lg md:text-xl tracking-wide mb-1">FIN RECEPCIÓN</h4>
+                                <p class="font-serif italic text-xs md:text-sm text-brand-gray">¡Gracias!</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: Dress Code -->
+            <section class="py-16 px-6 text-center bg-white relative">
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest text-brand-dark mb-2">DRESS CODE</h2>
+                <div class="w-8 h-[1px] bg-brand-dark mx-auto mb-3"></div>
+                <p class="font-sans text-[10px] md:text-xs tracking-widest text-brand-gray mb-10">ETIQUETA RIGUROSA</p>
+                
+                <!-- Iconos Ropa -->
+                <div class="flex justify-center gap-6 md:gap-8 mb-8 opacity-70">
+                    <svg width="50" height="100" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.5" class="text-brand-dark md:w-[60px] md:h-[120px]">
+                        <path d="M6 10 L12 2 L18 10 L22 20 L18 20 L18 46 L6 46 L6 20 L2 20 Z" />
+                        <path d="M12 2 L12 46 M8 10 L16 10 M10 20 L14 20" />
+                    </svg>
+                    <svg width="50" height="100" viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="0.5" class="text-brand-dark md:w-[60px] md:h-[120px]">
+                        <path d="M6 10 C6 10 12 2 18 10 C18 10 20 20 16 20 C16 20 22 46 12 46 C2 46 8 20 8 20 C4 20 6 10 6 10 Z" />
+                        <path d="M8 20 Q12 24 16 20 M10 10 L14 10" />
+                    </svg>
+                </div>
+
+                <div class="space-y-6 text-sm">
+                    <div>
+                        <p class="font-bold">Mujeres: <br class="md:hidden"><span class="font-normal font-serif italic text-base">Vestido Largo Formal.</span></p>
+                        <p class="text-brand-gray font-serif italic text-xs md:text-sm">(No Blanco, Colores Claros o Rojo)</p>
+                    </div>
+                    <div>
+                        <p class="font-bold">Hombres: <br class="md:hidden"><span class="font-normal font-serif italic text-base">Traje Completo Formal o Smoking.</span></p>
+                        <p class="text-brand-gray font-serif italic text-xs md:text-sm">(No blanco, colores claros o estampados)</p>
+                    </div>
+                </div>
+                <div class="w-10 h-[1px] bg-brand-gray mx-auto mt-8"></div>
+            </section>
+
+            <!-- SECCIÓN 7: Mesa de Regalos -->
+            <section class="bg-brand-gold text-white text-center py-16 w-full">
+                <!-- Imagen previa -->
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1000&auto=format&fit=crop" class="w-full h-56 md:h-64 object-cover mb-12" alt="Pareja">
+                
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-6">MESA DE REGALOS</h2>
+                <p class="font-sans text-xs md:text-sm font-light leading-relaxed px-6 md:px-8 mb-10">
+                    Su presencia y compañía siempre será nuestro mejor regalo.<br>
+                    Sin embargo, si desean obsequiarnos algo más, pueden hacerlo a través de:
+                </p>
+
+                <!-- Carrusel -->
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 px-6 md:px-10 pb-8 no-scrollbar w-full">
+                    
+                    <!-- Tarjeta Amazon -->
+                    <div class="snap-center shrink-0 w-56 md:w-64 bg-white rounded-xl flex flex-col items-center p-6 md:p-8 shadow-lg text-brand-dark">
+                        <div class="flex-grow flex items-center justify-center h-24 md:h-32 w-full">
+                            <span class="text-3xl md:text-4xl font-bold lowercase tracking-tighter">amazon</span>
+                        </div>
+                        <a href="#" class="w-full bg-brand-beige-light py-3 text-center text-[10px] md:text-xs tracking-widest font-bold mt-4 rounded hover:bg-brand-gold hover:text-white transition">IR A MESA</a>
+                    </div>
+
+                    <!-- Tarjeta Liverpool -->
+                    <div class="snap-center shrink-0 w-56 md:w-64 bg-white rounded-xl flex flex-col items-center p-6 md:p-8 shadow-lg text-brand-dark">
+                        <div class="flex-grow flex items-center justify-center h-24 md:h-32 w-full gap-2">
+                            <div class="w-7 h-7 md:w-8 md:h-8 bg-[#E10098] flex items-center justify-center text-white font-bold text-[10px] md:text-xs rounded-sm">L</div>
+                            <span class="text-xl md:text-2xl font-serif">Liverpool</span>
+                        </div>
+                        <a href="#" class="w-full bg-brand-beige-light py-3 text-center text-[10px] md:text-xs tracking-widest font-bold mt-4 rounded hover:bg-brand-gold hover:text-white transition">IR A MESA</a>
+                    </div>
+                </div>
+                
+                <p class="text-[10px] md:text-xs font-light italic opacity-80 mt-2">Desliza para ver más &rarr;</p>
+                <div class="flex justify-center gap-2 mt-4">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                    <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                </div>
+                <div class="w-10 h-[1px] bg-white/50 mx-auto mt-10"></div>
+            </section>
+
+            <!-- SECCIÓN 8: Solo Adultos & Hospedaje -->
+            <section class="py-16 text-center bg-white w-full overflow-hidden">
+                <!-- Imagen previa -->
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1000&auto=format&fit=crop" class="w-full h-56 md:h-64 object-cover mb-12" alt="Pareja de espaldas">
+
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-6 px-4">SOLO ADULTOS</h2>
+                <p class="font-serif italic text-base md:text-lg px-6 md:px-8 text-brand-gray mb-12">
+                    Aunque amamos a sus pequeños, hagan de este día una cita y pasémosla increíble.
+                </p>
+                
+                <div class="w-10 h-[1px] bg-brand-gray mx-auto mb-12"></div>
+
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-6 px-4">HOSPEDAJE</h2>
+                <p class="font-serif italic text-base md:text-lg px-6 md:px-8 text-brand-gray mb-10">
+                    Queremos que tu estancia sea inolvidable, te compartimos una opción de hospedaje:
+                </p>
+
+                <!-- Tarjeta Hotel -->
+                <div class="mx-6 md:mx-8 bg-white border border-brand-beige rounded-t-full overflow-hidden shadow-sm pb-8">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" alt="Hotel Sheraton" class="w-full h-56 md:h-64 object-cover">
+                    <h3 class="font-sans text-xs md:text-sm tracking-widest mt-6 mb-2 px-4">HOTEL SHERATON</h3>
+                    <p class="font-serif italic text-brand-gray text-xs md:text-sm mb-4 px-4">
+                        Tel: +9585810430<br>
+                        Código de Boda:<br>
+                        Taylor & Taylor
+                    </p>
+                    <a href="#" class="inline-block border border-brand-gold text-brand-gold text-[10px] md:text-xs tracking-widest py-2 px-6 rounded-full hover:bg-brand-gold hover:text-white transition">VER HOTEL</a>
+                </div>
+                
+                <div class="w-10 h-[1px] bg-brand-gray mx-auto mt-10"></div>
+            </section>
+
+            <!-- SECCIÓN 9: Amenidades -->
+            <section class="py-12 bg-white text-center px-4 w-full">
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-10">AMENIDADES</h2>
+                
+                <div class="space-y-10 px-4 md:px-8">
+                    <div class="flex flex-col items-center">
+                        <i class="ph ph-car-profile text-4xl text-brand-gold mb-3"></i>
+                        <h4 class="font-sans text-xs md:text-sm tracking-widest font-bold mb-2">ESTACIONAMIENTO</h4>
+                        <p class="font-serif italic text-sm md:text-base text-brand-gray">Contamos con amplio estacionamiento para que no te preocupes por nada</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i class="ph ph-martini text-4xl text-brand-gold mb-3"></i>
+                        <h4 class="font-sans text-xs md:text-sm tracking-widest font-bold mb-2">CÓCTEL DE BIENVENIDA</h4>
+                        <p class="font-serif italic text-sm md:text-base text-brand-gray">Procura llegar temprano para que no te lo pierdas</p>
+                    </div>
+                </div>
+                <div class="w-10 h-[1px] bg-brand-gray mx-auto mt-12"></div>
+            </section>
+
+            <!-- SECCIÓN 10: Galería -->
+            <section class="py-12 bg-white text-center w-full">
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-8">GALERÍA</h2>
+                
+                <!-- Carrusel simple de imágenes -->
+                <div class="relative w-full px-4 md:px-6">
+                    <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 no-scrollbar">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=600&auto=format&fit=crop" class="snap-center shrink-0 w-[85%] md:w-full h-72 md:h-80 object-cover rounded shadow-md grayscale" alt="Galería 1">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&auto=format&fit=crop" class="snap-center shrink-0 w-[85%] md:w-full h-72 md:h-80 object-cover rounded shadow-md" alt="Galería 2">
+                    </div>
+                    <div class="flex justify-center gap-2 mt-4">
+                        <div class="w-6 h-1 rounded bg-brand-gold"></div>
+                        <div class="w-1 h-1 rounded-full bg-brand-beige"></div>
+                        <div class="w-1 h-1 rounded-full bg-brand-beige"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 11: Widget del Clima -->
+            <section class="bg-brand-gold-dark text-white py-8 px-4 md:px-6 w-full">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="text-left">
+                        <h4 class="text-base md:text-lg">Madrid</h4>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-4xl md:text-5xl font-light">12°C</span>
+                            <div class="flex flex-col justify-center">
+                                <i class="ph-fill ph-cloud-rain text-xl md:text-2xl text-white"></i>
+                                <span class="text-[10px] md:text-xs">Llovizna</span>
+                            </div>
+                        </div>
+                    </div>
+                    <i class="ph ph-info text-xl opacity-70"></i>
+                </div>
+                
+                <div class="flex text-[10px] md:text-xs opacity-90 justify-between mb-6 border-b border-white/30 pb-4">
+                    <span class="flex items-center gap-1"><i class="ph ph-wind"></i> 3.9 m/s</span>
+                    <span class="flex items-center gap-1"><i class="ph ph-drop"></i> 81%</span>
+                    <span class="flex items-center gap-1"><i class="ph ph-gauge"></i> 762 mmHg</span>
+                </div>
+
+                <!-- Forecast Horas -->
+                <div class="flex justify-between items-center opacity-90 text-[10px] md:text-sm">
+                    <i class="ph ph-caret-left text-sm md:text-base hidden sm:block"></i>
+                    <div class="flex flex-col items-center"><span class="mb-1">19:00</span><i class="ph-fill ph-cloud text-lg md:text-xl mb-1"></i><span>12°C</span></div>
+                    <div class="flex flex-col items-center"><span class="mb-1">20:00</span><i class="ph-fill ph-cloud-rain text-lg md:text-xl mb-1"></i><span>11°C</span></div>
+                    <div class="flex flex-col items-center"><span class="mb-1">21:00</span><i class="ph-fill ph-cloud text-lg md:text-xl mb-1"></i><span>10°C</span></div>
+                    <div class="flex flex-col items-center"><span class="mb-1">22:00</span><i class="ph-fill ph-cloud text-lg md:text-xl mb-1"></i><span>10°C</span></div>
+                    <div class="flex flex-col items-center"><span class="mb-1">23:00</span><i class="ph-fill ph-cloud text-lg md:text-xl mb-1"></i><span>10°C</span></div>
+                    <i class="ph ph-caret-right text-sm md:text-base hidden sm:block"></i>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 12: Playlist -->
+            <section class="py-16 bg-white px-4 md:px-6 text-center w-full">
+                <h2 class="font-serif text-2xl md:text-3xl tracking-widest mb-4">NUESTRA PLAYLIST</h2>
+                <p class="font-serif italic text-sm md:text-base text-brand-gray mb-8">Te compartimos nuestra lista especial<br>de Spotify</p>
+
+                <!-- Simulación reproductor Spotify -->
+                <div class="bg-[#121212] rounded-xl text-white p-4 text-left shadow-lg overflow-hidden max-w-full">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex gap-3 md:gap-4 items-center w-full">
+                            <div class="w-14 h-14 md:w-16 md:h-16 bg-white rounded flex-shrink-0 flex items-center justify-center text-black font-bold relative overflow-hidden">
+                                <span class="text-[6px] md:text-[8px] absolute top-1 left-1">my bucket list</span>
+                                <i class="ph-fill ph-heart text-xl md:text-2xl text-[#E10098]"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-sm md:text-lg leading-tight flex items-center gap-1 truncate">
+                                    Mi mundo perfecto <i class="ph-fill ph-heart text-[#E10098] text-xs md:text-sm flex-shrink-0"></i>
+                                </h4>
+                                <p class="text-[10px] md:text-xs text-gray-400 mb-2 truncate">Daniel Tavares</p>
+                                <button class="flex items-center justify-center w-max gap-1 text-[10px] md:text-xs border border-white/50 rounded-full px-2 md:px-3 py-1 hover:border-white">
+                                    <i class="ph ph-plus"></i> Guardar en Spotify
+                                </button>
+                            </div>
+                        </div>
+                        <i class="ph-fill ph-spotify-logo text-xl md:text-2xl text-[#1DB954] flex-shrink-0 ml-2"></i>
+                    </div>
+
+                    <!-- Controles Spotify -->
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="bg-white/20 text-[10px] md:text-xs px-2 py-1 rounded">Muestra</span>
+                        <div class="flex items-center gap-3 md:gap-4">
+                            <i class="ph-fill ph-skip-back text-lg md:text-xl text-gray-400"></i>
+                            <div class="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center cursor-pointer">
+                                <i class="ph-fill ph-play text-black text-lg md:text-xl ml-1"></i>
+                            </div>
+                            <i class="ph-fill ph-skip-forward text-lg md:text-xl text-gray-400"></i>
+                            <i class="ph ph-dots-three text-lg md:text-xl text-gray-400 ml-2"></i>
+                        </div>
+                    </div>
+
+                    <!-- Lista Canciones -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-2 md:gap-3 overflow-hidden">
+                                <span class="text-gray-400 text-xs md:text-sm flex-shrink-0">1</span>
+                                <div class="truncate">
+                                    <p class="text-xs md:text-sm font-semibold truncate">Un Hombre Con Suerte</p>
+                                    <p class="text-[10px] md:text-xs text-gray-400 truncate">Duelo</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] md:text-xs text-gray-400 flex-shrink-0 ml-2">03:24</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-2 md:gap-3 overflow-hidden">
+                                <span class="text-gray-400 text-xs md:text-sm flex-shrink-0">2</span>
+                                <div class="truncate">
+                                    <p class="text-xs md:text-sm font-semibold truncate">El Color de Tus Ojos</p>
+                                    <p class="text-[10px] md:text-xs text-gray-400 truncate">Banda MS de Sergio Lizárraga</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] md:text-xs text-gray-400 flex-shrink-0 ml-2">03:50</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 13: Formulario RSVP -->
+            <section id="asistencia" class="py-16 bg-white bg-marble bg-cover bg-center relative px-6 md:px-8 text-center w-full">
+                <div class="absolute inset-0 bg-white/90"></div>
+                <div class="relative z-10 w-full">
+                    <h2 class="font-serif text-2xl md:text-3xl tracking-widest text-brand-dark mb-4">CONFIRMA TU<br>ASISTENCIA</h2>
+                    <p class="font-serif italic text-brand-gray mb-10 text-sm md:text-base">
+                        Celebrar nuestro amor es un sueño hecho realidad, y para que sea perfecto, nos encantaría contar contigo.
+                    </p>
+
+                    <form class="space-y-6 text-left w-full" onsubmit="event.preventDefault();">
+                        
+                        <!-- Asistirás -->
+                        <div>
+                            <p class="font-serif text-base md:text-lg mb-2">¿Asistirás?</p>
+                            <label class="block cursor-pointer text-sm md:text-base">
+                                <input type="radio" name="attend" class="mr-2" checked> Sí
+                            </label>
+                            <label class="block cursor-pointer text-sm md:text-base mt-1">
+                                <input type="radio" name="attend" class="mr-2"> No
+                            </label>
+                        </div>
+
+                        <!-- Nombre -->
+                        <div>
+                            <!-- text-[16px] (text-base) mínimo para evitar zoom en iOS -->
+                            <input type="text" placeholder="Tu Nombre*" class="w-full border-b border-brand-gray py-2 bg-transparent focus:outline-none font-serif text-base md:text-lg" required>
+                        </div>
+
+                        <!-- Número Personas -->
+                        <div>
+                            <p class="font-serif text-xs md:text-sm text-brand-gray mb-2 leading-tight">Número de personas confirmadas de acuerdo al número asignado en tu Pase:</p>
+                            <select class="w-full border border-brand-beige p-3 bg-white font-sans text-sm md:text-base focus:outline-none">
+                                <option>Selecciona una opción</option>
+                                <option>1</option>
+                                <option>2</option>
+                            </select>
+                        </div>
+
+                        <!-- Celular -->
+                        <div>
+                            <input type="tel" placeholder="Número de celular/tel:" class="w-full border-b border-brand-gray py-2 bg-transparent focus:outline-none font-serif text-base md:text-lg">
+                        </div>
+
+                        <!-- Bebida -->
+                        <div>
+                            <p class="font-serif text-base md:text-lg mb-2">¿Qué se toman chicos?</p>
+                            <label class="block cursor-pointer mb-2 text-sm md:text-base"><input type="checkbox" class="mr-2"> Tequila</label>
+                            <label class="block cursor-pointer mb-2 text-sm md:text-base"><input type="checkbox" class="mr-2"> Whisky</label>
+                            <label class="block cursor-pointer text-sm md:text-base"><input type="checkbox" class="mr-2"> Vodka</label>
+                        </div>
+
+                        <button type="button" class="w-full bg-brand-gold text-white font-sans text-[10px] md:text-xs tracking-widest py-4 mt-6 hover:bg-brand-gold-dark transition active:scale-[0.98]">
+                            CONFIRMAR
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 14: Libro de Firmas -->
+            <section class="py-16 bg-brand-gold text-white text-center px-6 md:px-8 w-full">
+                <h2 class="font-serif text-3xl md:text-4xl tracking-widest mb-10">LIBRO DE<br>FIRMAS</h2>
+                
+                <form class="space-y-6 text-left w-full" onsubmit="event.preventDefault();">
+                    <!-- Evitar Zoom en iOS con text-base en móviles -->
+                    <input type="text" placeholder="Tu Nombre*" class="w-full bg-white text-brand-dark p-4 focus:outline-none font-serif text-base" required>
+                    
+                    <div>
+                        <p class="mb-2 font-serif text-sm md:text-base">Dedícanos unas lindas palabras</p>
+                        <textarea rows="4" placeholder="Escribe aquí*" class="w-full bg-white text-brand-dark p-4 focus:outline-none font-serif resize-none text-base" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-white text-brand-gold font-sans text-[10px] md:text-xs tracking-widest py-4 mt-2 hover:bg-brand-beige-light transition active:scale-[0.98]">
+                        ENVIAR MENSAJE
+                    </button>
+                </form>
+            </section>
+
+        </div> <!-- Fin Contenido Principal -->
+    </div> <!-- Fin App Container -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Lógica de Portada y Audio
+            const btnOpen = document.getElementById('btn-open');
+            const coverScreen = document.getElementById('cover-screen');
+            const invitationContent = document.getElementById('invitation-content');
+            const bgAudio = document.getElementById('bg-audio');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const playIcon = document.getElementById('play-icon');
+            const audioProgress = document.getElementById('audio-progress');
+            const audioTime = document.getElementById('audio-time');
+            let isPlaying = false;
+
+            btnOpen.addEventListener('click', () => {
+                // Animar portada
+                coverScreen.classList.add('slide-up-fade');
+                
+                // Mostrar contenido con un pequeño retraso
+                setTimeout(() => {
+                    // Quitar la clase que lo oculta del DOM
+                    invitationContent.classList.remove('hidden');
+                    
+                    // Dar un pequeñísimo tiempo al navegador para renderizar y luego animar la opacidad
+                    setTimeout(() => {
+                        invitationContent.classList.remove('opacity-0');
+                        invitationContent.classList.add('opacity-100');
+                    }, 50);
+                    
+                    // Iniciar audio (si el navegador lo permite tras la interacción)
+                    bgAudio.play().then(() => {
+                        isPlaying = true;
+                        updatePlayIcon();
+                    }).catch(error => console.log("Autoplay prevent: ", error));
+                }, 500);
+
+                // Ocultar completamente la portada del DOM tras la animación
+                setTimeout(() => {
+                    coverScreen.classList.add('hidden');
+                }, 1000);
+            });
+
+            // 2. Control Reproductor Audio
+            function updatePlayIcon() {
+                if(isPlaying) {
+                    playIcon.classList.remove('ph-play');
+                    playIcon.classList.add('ph-pause');
+                } else {
+                    playIcon.classList.remove('ph-pause');
+                    playIcon.classList.add('ph-play');
+                }
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if(isPlaying) {
+                    bgAudio.pause();
+                } else {
+                    bgAudio.play();
+                }
+                isPlaying = !isPlaying;
+                updatePlayIcon();
+            });
+
+            // Actualizar barra y tiempo
+            bgAudio.addEventListener('timeupdate', () => {
+                if(bgAudio.duration) {
+                    const progressPercent = (bgAudio.currentTime / bgAudio.duration) * 100;
+                    audioProgress.value = progressPercent;
+                    
+                    // Formatear tiempo (mm:ss)
+                    const minutes = Math.floor(bgAudio.currentTime / 60);
+                    const seconds = Math.floor(bgAudio.currentTime % 60);
+                    audioTime.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            });
+
+            // Permitir arrastrar la barra de audio
+            audioProgress.addEventListener('input', (e) => {
+                const seekTime = (e.target.value / 100) * bgAudio.duration;
+                bgAudio.currentTime = seekTime;
+            });
+
+            // 3. Lógica Cuenta Regresiva
+            // Fecha objetivo: 27 de Abril 2026, 16:00 (4:00 PM)
+            const targetDate = new Date('April 27, 2026 16:00:00').getTime();
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minsEl = document.getElementById('mins');
+            const secsEl = document.getElementById('secs');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    // La fecha ha pasado
+                    clearInterval(intervalId);
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minsEl.textContent = '00';
+                    secsEl.textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Formatear con ceros a la izquierda (ej. 054 en vez de 54 como en el video)
+                daysEl.textContent = days.toString().padStart(3, '0');
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minsEl.textContent = minutes.toString().padStart(2, '0');
+                secsEl.textContent = seconds.toString().padStart(2, '0');
+            }
+
+            // Actualizar cada segundo
+            const intervalId = setInterval(updateCountdown, 1000);
+            updateCountdown(); // Llamada inicial
+        });
+    </script>
+</body>
+</html>
